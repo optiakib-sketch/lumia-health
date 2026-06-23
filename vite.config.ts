@@ -23,15 +23,17 @@ export default defineConfig({
     },
     // Enable source maps for debugging
     sourceMap: true,
-    // Configure runtime behavior for edge functions
-    routeRules: {
-      // Cache static assets aggressively
-      "/images/**": { cache: { maxAge: 60 * 60 * 24 * 365 } },
-      "/public/**": { cache: { maxAge: 60 * 60 * 24 * 365 } },
-      "/_nuxt/**": { cache: { maxAge: 60 * 60 * 24 * 365 } },
-      // Don't cache dynamic routes
-      "/api/**": { cache: false },
-      "/dashboard/**": { cache: false },
+    // Netlify functions configuration
+    serverAssets: [
+      {
+        baseName: "images",
+        dir: "./public/images",
+      },
+    ],
+    rollupConfig: {
+      output: {
+        entryFileNames: "_server.js",
+      },
     },
   },
 });

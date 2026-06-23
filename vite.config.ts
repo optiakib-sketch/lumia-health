@@ -13,8 +13,8 @@ export default defineConfig({
     server: { entry: "server" },
   },
   nitro: {
-    // Configure Nitro preset for Netlify edge runtime
-    presets: ["netlify_edge"],
+    // Configure Nitro preset for Netlify serverless functions
+    presets: ["netlify"],
     // Output directory for Netlify deployment
     output: {
       dir: ".output",

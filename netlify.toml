@@ -1,0 +1,70 @@
+# Netlify Configuration for TanStack Start with Edge Runtime
+# This configuration ensures proper deployment and server-side rendering on Netlify's edge network
+
+[build]
+# Build command - compiles TanStack Start with Nitro for Netlify
+command = "bun run build"
+# Publish directory - where the built files are served from
+publish = ".output/public"
+# Functions directory for edge functions and serverless functions
+functions = ".output/server"
+
+[build.environment]
+# Node.js version for build and runtime
+NODE_VERSION = "22"
+# Enable Nitro build for Netlify edge functions
+NITRO_PRESET = "netlify_edge"
+
+[functions]
+# Configuration for Netlify edge functions and serverless functions
+node-pool-size = 10
+# External node modules that should be bundled
+external_node_modules = ["@supabase/supabase-js"]
+
+# Redirect all non-file requests to index.html for SPA routing
+# This works in conjunction with the _redirects file in public/
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+# Security headers
+[[headers]]
+for = "/*"
+[headers.values]
+# Enable CORS for API requests
+Access-Control-Allow-Origin = "*"
+# Cache control for assets
+Cache-Control = "public, max-age=31536000, immutable"
+# Security headers
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "SAMEORIGIN"
+X-XSS-Protection = "1; mode=block"
+Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache headers for specific file types
+[[headers]]
+for = "/images/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/styles/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "*.css"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+# Don't cache HTML files (allow fresh content on updates)
+[[headers]]
+for = "/*.html"
+[headers.values]
+Cache-Control = "public, max-age=3600, must-revalidate"

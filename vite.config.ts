@@ -12,4 +12,26 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  nitro: {
+    // Configure Nitro preset for Netlify edge runtime
+    presets: ["netlify_edge"],
+    // Output directory for Netlify deployment
+    output: {
+      dir: ".output",
+      publicDir: ".output/public",
+      serverDir: ".output/server",
+    },
+    // Enable source maps for debugging
+    sourceMap: true,
+    // Configure runtime behavior for edge functions
+    routeRules: {
+      // Cache static assets aggressively
+      "/images/**": { cache: { maxAge: 60 * 60 * 24 * 365 } },
+      "/public/**": { cache: { maxAge: 60 * 60 * 24 * 365 } },
+      "/_nuxt/**": { cache: { maxAge: 60 * 60 * 24 * 365 } },
+      // Don't cache dynamic routes
+      "/api/**": { cache: false },
+      "/dashboard/**": { cache: false },
+    },
+  },
 });
